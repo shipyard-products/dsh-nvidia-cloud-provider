@@ -1,6 +1,6 @@
 {
   "name": "@ai-workspace-lab/dsh-nvidia-cloud-provider",
-  "version": "0.1.39",
+  "version": "0.1.40",
   "description": "NVIDIA NIM cloud provider plugin for DeepSeek Harness (dsh).",
   "license": "MIT",
   "type": "module",

@@ -5,9 +5,9 @@
 <h3>面向 DeepSeek Harness 的 NVIDIA NIM 云端大模型提供商插件</h3>
 
 <p>
-  <a href="https://github.com/ai-workspace-lab/dsh-nvidia-cloud-provider"><img src="https://img.shields.io/badge/GitHub-ai--workspace--lab%2Fdsh--nvidia--cloud--provider-76b900.svg?style=for-the-badge&logo=github" alt="GitHub Repo"></a>
+  <a href="https://github.com/shipyard-products/dsh-nvidia-cloud-provider"><img src="https://img.shields.io/badge/GitHub-shipyard--products%2Fdsh--nvidia--cloud--provider-76b900.svg?style=for-the-badge&logo=github" alt="GitHub Repo"></a>
   <a href="https://build.nvidia.com"><img src="https://img.shields.io/badge/Powered_by-NVIDIA_NIM-76b900.svg?style=for-the-badge&logo=nvidia" alt="NVIDIA NIM"></a>
-  <a href="https://github.com/ai-workspace-lab/dsh-nvidia-cloud-provider/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License"></a>
+  <a href="https://github.com/shipyard-products/dsh-nvidia-cloud-provider/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License"></a>
 </p>
 
 </div>
@@ -39,7 +39,7 @@ dsh plugin add @ai-workspace-lab/dsh-nvidia-cloud-provider
 或者直接通过 GitHub 仓库安装：
 
 ```bash
-dsh plugin add github:ai-workspace-lab/dsh-nvidia-cloud-provider
+dsh plugin add github:shipyard-products/dsh-nvidia-cloud-provider
 ```
 
 ### 2. 基础配置
@@ -64,8 +64,8 @@ dsh plugin add github:ai-workspace-lab/dsh-nvidia-cloud-provider
 
 DeepSeek Harness 桌面端中的 NVIDIA NIM 设置面板（与 Ollama Cloud 完全隔离并存）：
 
-![NVIDIA NIM 设置面板](media/visual-verification.png)
+![NVIDIA NIM 提供方卡片](docs/screenshots/overview.png)
 
 ## 开源许可证
 
-[MIT](LICENSE)
+[MIT](LICENSE) + [MITNC-1.0](LICENSE-MITNC-1.0)（附加条款仅适用于 Shipyard 原创部分及修改）。
