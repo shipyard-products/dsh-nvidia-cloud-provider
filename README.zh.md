@@ -52,6 +52,11 @@ dsh plugin add @ai-workspace-lab/dsh-nvidia-cloud-provider
 
 ## 关于 XWorkmate
 
+
+Powered by [XWork Technologies 官网](https://xworktech.com/)
+
+上游项目: [GooDAnDReaDY/dsh-ollama-cloud-provider](https://github.com/GooDAnDReaDY/dsh-ollama-cloud-provider).
+
 [XWorkmate](https://xworktech.com/products/xworkmate/) 是 DeepSeek Harness 发行版。本插件面向 XWorkmate v1.2.7 和 DSH 0.4.0-rc.1。
 
 Desktop + Cloud-Web · MIT + MITNC-1.0 · No-Anthropic
