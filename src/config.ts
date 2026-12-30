@@ -8,7 +8,7 @@ export const DEFAULT_API_BASE = 'https://integrate.api.nvidia.com'
 export const DEFAULT_OPENAI_BASE = 'https://integrate.api.nvidia.com/v1'
 export const DEFAULT_USAGE_URL = 'https://integrate.api.nvidia.com/v1/usage'
 export const DEFAULT_BALANCE_URL = 'https://integrate.api.nvidia.com/v1/balance'
-export const DEFAULT_USER_AGENT = 'dsh-nvidia-cloud-provider/0.1.39'
+export const DEFAULT_USER_AGENT = 'dsh-nvidia-cloud-provider/0.1.40'
 export const DEFAULT_CONTEXT_WINDOW = 131_072
 export const DEFAULT_MAX_TOKENS = 16_384
 export const DEFAULT_GENERATE_MAX_TOKENS = 131_072
@@ -59,13 +59,13 @@ export interface ManualModel {
 }
 
 export interface Config {
-  /** Credential reference resolved per request; defaults to `OLLAMA_API_KEY`. */
+  /** Credential reference resolved per request; defaults to `NVIDIA_API_KEY`. */
   apiKeyEnv?: string
   /** Literal key for composition config only; stripped from settings reads. */
   apiKey?: string
-  /** Native API root; defaults to `https://ollama.com`. */
+  /** Native API root; defaults to `https://integrate.api.nvidia.com`. */
   apiBase?: string
-  /** OpenAI-compatible root; defaults to `https://ollama.com/v1`. */
+  /** OpenAI-compatible root; defaults to `https://integrate.api.nvidia.com/v1`. */
   openAiBase?: string
   /** Cloud usage endpoint. */
   usageUrl?: string

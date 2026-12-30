@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.40 — 2026-12-30
+
+- Compatibility: completed DSH `0.4.0-rc.1` alignment by updating error codes (`MODEL_UNSUPPORTED`, `INVALID_REQUEST`, `MALFORMED_RESPONSE`) and image request target fields (`maxImageBytes`, `imageTargetBytes`) across adapter, error classification, transports, and tests.
+- Cleanup: replaced leftover Ollama URLs and logger/error identifiers in `src/credentials.ts`, `src/tui-settings.ts`, `src/plugin-updater.ts`, `src/config.ts`, `GUIDE.md`, and `GUIDE.zh.md` with NVIDIA NIM / `shipyard-products` equivalents.
+- Documentation & Catalog: standardized `README.md`, `README.zh.md`, `GUIDE.md`, `GUIDE.zh.md`, `docs/dshmarket-entry.json`, and `docs/screenshots/overview.png` for `dshmarket` (XWorkmate v1.2.7 / DSH 0.4.0-rc.1). Removed the old `media/visual-verification.png` screenshot.
+
+176 tests.
+
 ## 0.1.39 — 2026-11-15
 
 - Security: loopback Host detection now requires an IP literal, so a DNS-rebinding page can no longer pass the read host gate or the update endpoint (#135).

@@ -133,9 +133,9 @@ export function createKeyPool(ctx: Context, config: () => ResolvedConfig): KeyPo
 
 function missingKey(config: ResolvedConfig): LlmError {
   return new LlmError(
-    `llm-ollama-cloud: no API key. Store ${config.apiKeyEnv} through the credentials`
+    `llm-nvidia-nim: no API key. Store ${config.apiKeyEnv} through the credentials`
     + ' service, export it in the launching environment, or set config.apiKey in the'
-    + ' composition. Create a key at https://ollama.com/settings/keys.',
+    + ' composition. Create a key at https://build.nvidia.com/.',
     'MISSING_CREDENTIAL',
   )
 }

@@ -54,13 +54,15 @@ export function selectRequestImages(refs: readonly ImageAttachmentRef[]): Select
   return { kept, dropped: unique.slice(0, start) }
 }
 
-function targetOf(ref: ImageAttachmentRef): { width: number; height: number; maxBytes: number } {
+function targetOf(ref: ImageAttachmentRef) {
   const longEdge = Math.max(ref.width, ref.height)
   const scale = longEdge > MAX_LONG_EDGE ? MAX_LONG_EDGE / longEdge : 1
   return {
     width: Math.max(1, Math.round(ref.width * scale)),
     height: Math.max(1, Math.round(ref.height * scale)),
     maxBytes: MAX_BYTES,
+    maxImageBytes: MAX_BYTES,
+    imageTargetBytes: MAX_BYTES,
   }
 }
 

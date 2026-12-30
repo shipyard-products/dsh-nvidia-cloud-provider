@@ -100,7 +100,7 @@ export function buildOllamaTuiSection(deps: OllamaTuiSettingsDeps): TuiSettingsS
         group: 'connection',
         kind: 'text',
         label: 'Native base',
-        placeholder: 'https://ollama.com',
+        placeholder: 'https://integrate.api.nvidia.com',
         parse: setOrClear,
       },
       {
@@ -108,7 +108,7 @@ export function buildOllamaTuiSection(deps: OllamaTuiSettingsDeps): TuiSettingsS
         group: 'connection',
         kind: 'text',
         label: 'OpenAI base',
-        placeholder: 'https://ollama.com/v1',
+        placeholder: 'https://integrate.api.nvidia.com/v1',
         parse: setOrClear,
       },
       {
@@ -116,7 +116,7 @@ export function buildOllamaTuiSection(deps: OllamaTuiSettingsDeps): TuiSettingsS
         group: 'connection',
         kind: 'text',
         label: 'Usage endpoint',
-        placeholder: 'https://ollama.com/api/usage',
+        placeholder: 'https://integrate.api.nvidia.com/v1/usage',
         parse: setOrClear,
       },
       {

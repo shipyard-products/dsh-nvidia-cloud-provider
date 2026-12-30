@@ -384,7 +384,7 @@ export function registerPluginUpdater(ctx: Context, options: PluginUpdaterOption
           installing = false
         }
       } catch (error) {
-        ctx.logger('llm-ollama-cloud').warn(`plugin updater failed: ${String(error)}`)
+        ctx.logger('llm-nvidia-nim').warn(`plugin updater failed: ${String(error)}`)
         json(response, 503, { error: 'Plugin update failed; see server logs.' })
       }
     },
