@@ -87,7 +87,7 @@ export function classifyResponseError(status: number, text: string, headers: Hea
   if (status === 401 || status === 403) {
     return new LlmError(
       `NVIDIA NIM rejected the credential: ${message}. Create a key at`
-      + ' https://ollama.com/settings/keys and store it through the credentials service.',
+      + ' https://build.nvidia.com/ and store it through the credentials service.',
       'INVALID_CREDENTIAL',
       options,
     )
@@ -96,7 +96,7 @@ export function classifyResponseError(status: number, text: string, headers: Hea
     return new LlmError(
       `NVIDIA NIM does not serve this model: ${message}. Refresh the catalog and`
       + ' check that the id matches the cloud list exactly.',
-      'UNSUPPORTED_MODEL',
+      'MODEL_UNSUPPORTED',
       options,
     )
   }
@@ -113,14 +113,14 @@ export function classifyResponseError(status: number, text: string, headers: Hea
   if (/does not support (?:images?|vision|tools?)|unsupported (?:image|tool)|image (?:input|modality) is not supported|tools? (?:are|is) not supported/i.test(detail)) {
     return new LlmError(
       `NVIDIA NIM model does not accept this request: ${message}`,
-      'UNSUPPORTED_MODEL',
+      'MODEL_UNSUPPORTED',
       options,
     )
   }
   if (/request (?:body|entity) too large|payload too large|node count cannot exceed|maximum (?:request|body) size/i.test(detail)) {
     return new LlmError(
       `NVIDIA NIM rejected the request body as too large: ${message}`,
-      'PROVIDER_HTTP_ERROR',
+      'INVALID_REQUEST',
       options,
     )
   }
@@ -137,7 +137,7 @@ export function classifyResponseError(status: number, text: string, headers: Hea
   if (status >= 500) {
     return new LlmError(`NVIDIA NIM gateway error (HTTP ${status}): ${message}`, 'SERVER', options)
   }
-  return new LlmError(`NVIDIA NIM request failed (HTTP ${status}): ${message}`, 'PROVIDER_HTTP_ERROR', options)
+  return new LlmError(`NVIDIA NIM request failed (HTTP ${status}): ${message}`, 'INVALID_REQUEST', options)
 }
 
 /** Parse an in-band error object, when a stream reports one. */

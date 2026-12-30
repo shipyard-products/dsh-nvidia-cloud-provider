@@ -1,69 +1,57 @@
-# 📦 @ai-workspace-lab/dsh-nvidia-cloud-provider
+[English](./README.md) | [简体中文](./README.zh.md)
 
-<div align="center">
+# NVIDIA NIM
 
-<h3>NVIDIA NIM Cloud Provider for DeepSeek Harness</h3>
+![XWorkmate v1.2.7](https://img.shields.io/badge/XWorkmate-v1.2.7-1455aa) ![DSH 0.4.0-rc.1](https://img.shields.io/badge/DSH-0.4.0--rc.1-1455aa) ![MIT](https://img.shields.io/badge/License-MIT-087554) ![MITNC-1.0](https://img.shields.io/badge/Addendum-MITNC--1.0-875312) ![No-Anthropic](https://img.shields.io/badge/No--Anthropic-087554) ![Desktop / Cloud-Web](https://img.shields.io/badge/Desktop-Cloud--Web-485569)
 
-<p>
-  <a href="https://github.com/ai-workspace-lab/dsh-nvidia-cloud-provider"><img src="https://img.shields.io/badge/GitHub-ai--workspace--lab%2Fdsh--nvidia--cloud--provider-76b900.svg?style=for-the-badge&logo=github" alt="GitHub Repo"></a>
-  <a href="https://build.nvidia.com"><img src="https://img.shields.io/badge/Powered_by-NVIDIA_NIM-76b900.svg?style=for-the-badge&logo=nvidia" alt="NVIDIA NIM"></a>
-  <a href="https://github.com/ai-workspace-lab/dsh-nvidia-cloud-provider/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License"></a>
-</p>
+Discover NVIDIA NIM models and stream responses through DSH.
 
-</div>
+## Showcase
 
----
-
-NVIDIA NIM cloud provider plugin for [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) (`dsh`).
-
-It registers the **`nvidia-nim`** provider route, connecting DeepSeek Harness directly to [build.nvidia.com](https://build.nvidia.com) through an OpenAI-compatible gateway (`https://integrate.api.nvidia.com/v1`).
+![NVIDIA NIM provider card with demo usage](./docs/screenshots/overview.png)
 
 ## Features
 
-- **Coexists Independently**: Coexists seamlessly with Ollama Cloud and other providers without route, storage, or UI collisions.
-- **Auto Model Discovery**: Automatically fetches and categorizes available NVIDIA NIM models from `integrate.api.nvidia.com/v1/models`.
-- **OpenAI-Compatible Streaming**: Full support for tool calling, reasoning/thinking streams, and multi-modal image inputs.
-- **Smart Rotation & Cooldown**: Multi-account pooling with automatic cooldown on 429 rate limits and sticky session support.
-- **Zero-Restart Credential Management**: Update or rotate your `NVIDIA_API_KEY` dynamically in settings.
+- Refresh the model catalog and select a supported model.
+- Review usage and key cooldowns before retrying a request.
+- Set NVIDIA_API_KEY on the host or use its credential service. Requests go to the selected provider.
 
-## Quick Start
+## Installation
 
-### 1. Install
-
-```bash
+```sh
 dsh plugin add @ai-workspace-lab/dsh-nvidia-cloud-provider
 ```
 
-Or install from GitHub directly:
-
-```bash
-dsh plugin add github:ai-workspace-lab/dsh-nvidia-cloud-provider
-```
-
-### 2. Configure
-
-Add to your `cordis.patch.yml`:
+Once listed, search DSH Market (`dshmarket`) for `@ai-workspace-lab/dsh-nvidia-cloud-provider`, install it in the active profile and enable it. For manual setup, apply this `cordis.patch.yml` once.
 
 ```yaml
-- id: llm-nvidia-nim
-  name: "@ai-workspace-lab/dsh-nvidia-cloud-provider"
-  config:
-    apiKeyEnv: NVIDIA_API_KEY # or paste directly in Settings → NVIDIA NIM
+- insert:
+    - id: llm-nvidia-nim
+      name: "@ai-workspace-lab/dsh-nvidia-cloud-provider"
+      config:
+        apiKeyEnv: NVIDIA_API_KEY
 ```
 
-### 3. Usage
+See the [usage guide](./GUIDE.md)
 
-1. Open DeepSeek Harness **Settings → NVIDIA NIM**.
-2. Paste your API key from [build.nvidia.com](https://build.nvidia.com) (starts with `nvapi-`).
-3. Click **Save key** and **Test connection**.
-4. Select any NIM model (e.g., `google/gemma-4-31b-it`, `mistralai/mistral-large-4-1t-a52b`) in the chat model picker.
+## Compatibility
 
-## Visual Verification
+| Component | Target |
+| --- | --- |
+| DSH | 0.4.0-rc.1 |
+| XWorkmate | v1.2.7 |
+| Node.js | >=22 |
+| Desktop | Local host |
+| Cloud-Web | Requires the corresponding host services. Live verification pending. |
 
-NVIDIA NIM settings page in DeepSeek Harness Desktop (running alongside Ollama Cloud without collision):
+## License & Compliance
 
-![NVIDIA NIM settings](media/visual-verification.png)
+[MIT](./LICENSE) + [MITNC-1.0](./LICENSE-MITNC-1.0). The addendum restricts certain parties and applies only to Shipyard original work and modifications. Those terms are source-available. Upstream licenses remain intact.
 
-## License
+**No-Anthropic**. The package has no Anthropic SDK or model dependency and does not require Claude Code.
 
-[MIT](LICENSE)
+## About XWorkmate
+
+[XWorkmate](https://xworktech.com/products/xworkmate/) is a DeepSeek Harness distribution. This plugin targets XWorkmate v1.2.7 and DSH 0.4.0-rc.1.
+
+Desktop + Cloud-Web · MIT + MITNC-1.0 · No-Anthropic

@@ -27,7 +27,10 @@
     "LICENSE",
     "NOTICE",
     "screenshots.json",
-    "media/visual-verification.png"
+    "LICENSE-MITNC-1.0",
+    "docs/screenshots/overview.png",
+    "GUIDE.md",
+    "GUIDE.zh.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -86,7 +89,9 @@
     "deepseek-harness",
     "nvidia",
     "nvidia-nim",
-    "llm-provider"
+    "llm-provider",
+    "xworkmate",
+    "dshmarket"
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
